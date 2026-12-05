@@ -1,17 +1,18 @@
 <div align="center">
 
+<img src="assets/antigravity-icon.svg" alt="Antigravity" width="64" />
+
 # agy-discord-rpc
 
 **Zero-dependency Discord Rich Presence plugin for Google Antigravity 2.0**
 
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-5865F2?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.8%2B%20(Stdlib%20Only)-3776AB?style=flat-square&logo=python&logoColor=white)
-![Antigravity](https://img.shields.io/badge/Antigravity-2.0-00B4D8?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-5865F2?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.8%2B%20Stdlib-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)
 
-<br />
-
-<img src="assets/preview.png" alt="Antigravity Discord Rich Presence Preview" width="320" />
+<p>
+  <img src="assets/discord-rpc-preview.png" alt="Antigravity Discord Rich Presence Preview" width="360" />
+</p>
 
 </div>
 
