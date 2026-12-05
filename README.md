@@ -99,4 +99,4 @@ python3 "$HOME/.gemini/config/plugins/discord-rpc/rpc_daemon.py" --test
 
 ## License
 
-[MIT](LICENSE) — built with [Google Antigravity](https://antigravity.google).
+[MIT](LICENSE)
