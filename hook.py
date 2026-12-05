@@ -12,6 +12,7 @@ import time
 from typing import Any
 
 from rpc_common import (
+    IS_WINDOWS,
     PID_PATH,
     STATE_PATH,
     atomic_write_json,
@@ -120,20 +121,32 @@ def _start_daemon_detached() -> None:
     daemon_script = Path(__file__).resolve().with_name("rpc_daemon.py")
     if not daemon_script.exists():
         return
-    pyw = Path(sys.executable).with_name("pythonw.exe")
-    exe = str(pyw if pyw.exists() else sys.executable)
-    creation_flags = (
-        subprocess.DETACHED_PROCESS
-        | subprocess.CREATE_NEW_PROCESS_GROUP
-        | subprocess.CREATE_NO_WINDOW
-    )
+    if IS_WINDOWS:
+        pyw = Path(sys.executable).with_name("pythonw.exe")
+        exe = str(pyw if pyw.exists() else sys.executable)
+        creation_flags = (
+            subprocess.DETACHED_PROCESS
+            | subprocess.CREATE_NEW_PROCESS_GROUP
+            | subprocess.CREATE_NO_WINDOW
+        )
+        subprocess.Popen(
+            [exe, str(daemon_script)],
+            cwd=str(daemon_script.parent),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=creation_flags,
+            close_fds=True,
+        )
+        return
+
     subprocess.Popen(
-        [exe, str(daemon_script)],
+        [sys.executable, str(daemon_script)],
         cwd=str(daemon_script.parent),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        creationflags=creation_flags,
+        start_new_session=True,
         close_fds=True,
     )
 
