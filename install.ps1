@@ -37,19 +37,19 @@ try {
     if (-not (Test-Path $configDest)) {
         $cfg = Get-Content (Join-Path $repoDir "discord-rpc.example.json") -Raw | ConvertFrom-Json
         if ($ClientId) {
-            $cfg.client_id = $ClientId
+            $cfg | Add-Member -NotePropertyName "client_id" -NotePropertyValue $ClientId -Force
         }
         $cfg | ConvertTo-Json -Depth 4 | Set-Content -Path $configDest -Encoding UTF8
         Write-Host "Created config at $configDest"
     } elseif ($ClientId) {
         $cfg = Get-Content $configDest -Raw | ConvertFrom-Json
-        $cfg.client_id = $ClientId
+        $cfg | Add-Member -NotePropertyName "client_id" -NotePropertyValue $ClientId -Force
         $cfg | ConvertTo-Json -Depth 4 | Set-Content -Path $configDest -Encoding UTF8
         Write-Host "Updated client_id in $configDest"
     }
 
     Write-Host "Installed discord-rpc plugin to $pluginDest"
-    Write-Host "Next: put your Discord Application ID in $configDest (if not set) and run:"
+    Write-Host "Ready to use! Test your Discord connection with:"
     Write-Host "  python `"$pluginDest\rpc_daemon.py`" --test"
 } finally {
     if ($tempRoot -and (Test-Path $tempRoot)) {

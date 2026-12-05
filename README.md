@@ -22,6 +22,7 @@ Uses Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PostToolUse`
 
 ## Features
 
+- **Works out of the box** — no Discord Developer Portal setup required; ships with a built-in `Antigravity` Discord Application ID and icon assets.
 - **Zero external dependencies** — Python 3 standard library only (no `pip install` needed).
 - **Cross-platform** — works natively on **Windows**, **macOS**, and **Linux**.
 - **Live agent status** — shows whether Antigravity is thinking, reading code, editing files, running commands, searching the web, browsing, or idle.
@@ -38,43 +39,29 @@ Uses Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PostToolUse`
 
 ## Installation
 
-### 1. Create a Discord Application
-
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application** (name it `Antigravity`).
-2. Copy your **Application ID** from **General Information**.
-3. Open **Rich Presence → Art Assets** → **Add Image(s)**, upload [`assets/antigravity-icon.png`](assets/antigravity-icon.png), name it **`antigravity`**, and click **Save Changes**.
-
-### 2. Install the Plugin
-
-#### Windows (PowerShell one-liner)
+### Windows (PowerShell one-liner)
 
 ```powershell
 irm https://raw.githubusercontent.com/a1zt/agy-discord-rpc/main/install.ps1 | iex
 ```
 
-Or from a local clone with your Application ID:
+Or from a local clone:
 
 ```powershell
 git clone https://github.com/a1zt/agy-discord-rpc.git
 cd agy-discord-rpc
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -ClientId "YOUR_DISCORD_APPLICATION_ID"
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-#### macOS & Linux (one-liner)
+### macOS & Linux (one-liner)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/a1zt/agy-discord-rpc/main/install.sh | bash
 ```
 
-Or pass your Application ID directly:
+That's it! Open Antigravity 2.0 and send any message — Discord Rich Presence will start automatically.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/a1zt/agy-discord-rpc/main/install.sh | bash -s -- "YOUR_DISCORD_APPLICATION_ID"
-```
-
-### 3. Configure & Test
-
-If you didn't pass your Application ID to the installer, put it into `~/.gemini/config/discord-rpc.json` (`"client_id"`), then test the connection:
+### Test Connection (Optional)
 
 **Windows:**
 ```powershell
@@ -90,8 +77,7 @@ python3 "$HOME/.gemini/config/plugins/discord-rpc/rpc_daemon.py" --test
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
-| `client_id` | `"YOUR_DISCORD_APPLICATION_ID"` | Your Discord Application ID |
-| `lang` | `"ru"` / `"en"` | Status language (`"en"` or `"ru"`) |
+| `lang` | `"en"` | Status language (`"en"` or `"ru"`) |
 | `large_image` | `"antigravity"` | Art Asset key (or HTTPS URL) for the main icon |
 | `large_text` | `"Antigravity 2.0"` | Hover tooltip on the main icon |
 | `small_image` | `"auto"` | `"auto"` (auto-detects Gemini/Claude/OpenAI), custom asset key/URL, or `""` to hide |
@@ -100,6 +86,16 @@ python3 "$HOME/.gemini/config/plugins/discord-rpc/rpc_daemon.py" --test
 | `show_tool` | `true` | Show current agent action |
 | `show_file` | `false` | Include edited/read filename in the status line |
 | `idle_timeout_seconds` | `300` | Seconds before switching to idle if no new hook events arrive |
+
+<details>
+<summary>Optional: Use your own Discord Application ID</summary>
+
+1. Create an app at the [Discord Developer Portal](https://discord.com/developers/applications) and upload [`assets/antigravity-icon.png`](assets/antigravity-icon.png) under **Rich Presence → Art Assets** as `antigravity`.
+2. Either add `"client_id": "YOUR_ID"` to `~/.gemini/config/discord-rpc.json`, or pass it during install:
+   - Windows: `powershell -ExecutionPolicy Bypass -File .\install.ps1 -ClientId "YOUR_ID"`
+   - macOS/Linux: `curl -fsSL https://raw.githubusercontent.com/a1zt/agy-discord-rpc/main/install.sh | bash -s -- "YOUR_ID"`
+
+</details>
 
 ## License
 

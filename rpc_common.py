@@ -32,9 +32,11 @@ PID_PATH = RUNTIME_DIR / "daemon.pid"
 LOCK_PATH = RUNTIME_DIR / "daemon.lock"
 LOG_PATH = RUNTIME_DIR / "daemon.log"
 
+DEFAULT_CLIENT_ID = "1578559036704694455"
+
 DEFAULT_CONFIG: dict[str, Any] = {
-    "client_id": "",
-    "lang": "ru",
+    "client_id": DEFAULT_CLIENT_ID,
+    "lang": "en",
     "large_image": "antigravity",
     "large_text": "Antigravity 2.0",
     "small_image": "auto",
@@ -77,6 +79,8 @@ def load_config() -> dict[str, Any]:
             cfg.update(raw)
     except (OSError, ValueError):
         pass
+    if not is_valid_client_id(cfg.get("client_id")):
+        cfg["client_id"] = DEFAULT_CLIENT_ID
     return cfg
 
 
