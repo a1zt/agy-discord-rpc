@@ -25,7 +25,7 @@ Uses Antigravity lifecycle hooks (`SessionStart`, `PreInvocation`, `PostToolUse`
 - **Zero external dependencies** — Python 3 standard library only (no `pip install` needed).
 - **Cross-platform** — works natively on **Windows**, **macOS**, and **Linux**.
 - **Live agent status** — shows whether Antigravity is thinking, reading code, editing files, running commands, searching the web, browsing, or idle.
-- **Clean model display** — formats active model names cleanly (e.g. `gemini-4-hydrogen-high` → `Hydrogen`, `gemini-3-flash-low` → `Flash`).
+- **Clean model display** — formats active model names cleanly (e.g. `gemini-4-hydrogen-high` → `Hydrogen`, `gemini-4-neon-xhigh` → `Neon`).
 - **Model family badge + session counters** — displays a small model badge (`Gemini`, `Claude`, `OpenAI`) with hover stats (`Prompts: X • Actions: Y`).
 - **Automatic lifecycle** — starts silently in the background when Antigravity runs a turn and exits cleanly when Antigravity closes.
 - **Live config reload** — edits to `~/.gemini/config/discord-rpc.json` take effect within seconds without restarting.
