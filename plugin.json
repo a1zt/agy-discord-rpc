@@ -1,0 +1,15 @@
+{
+  "name": "discord-rpc",
+  "displayName": "Discord RPC",
+  "version": "1.0.0",
+  "description": "Broadcasts live Antigravity 2.0 activity, active model, and session stats to Discord Rich Presence.",
+  "author": "a1zt",
+  "homepage": "https://github.com/a1zt/agy-discord-rpc",
+  "repository": "https://github.com/a1zt/agy-discord-rpc",
+  "logo": "assets/antigravity-icon.svg",
+  "suggestedPrompts": [
+    "Set my Discord Application ID for Discord RPC",
+    "Test my Discord Rich Presence connection",
+    "Switch Discord RPC status language between Russian and English"
+  ]
+}

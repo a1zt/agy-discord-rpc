@@ -1,0 +1,12 @@
+{
+  "client_id": "YOUR_DISCORD_APPLICATION_ID",
+  "lang": "en",
+  "large_image": "antigravity",
+  "large_text": "Antigravity 2.0",
+  "small_image": "auto",
+  "show_workspace": false,
+  "show_model": true,
+  "show_tool": true,
+  "show_file": false,
+  "idle_timeout_seconds": 300
+}
